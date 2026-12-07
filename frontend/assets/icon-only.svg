@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <!-- Location Pin -->
+  <path d="M512 210 C386 210 284 312 284 438 C284 590 512 814 512 814 C512 814 740 590 740 438 C740 312 638 210 512 210 Z" fill="#ffffff"/>
+  <!-- Heart symbol -->
+  <path d="M512 350 C490 320 445 310 418 337 C390 365 390 410 418 438 L512 532 L606 438 C634 410 634 365 606 337 C579 310 534 320 512 350 Z" fill="#0d9488"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "dataset": "Microsoft GeoLife GPS Trajectories (Beijing)",
+  "source_attribution": "Synthetically sampled representative Beijing traces modeled after Zheng et al. GeoLife v1.3",
+  "citation": "Yu Zheng, Hao Fu, Xing Xie, Wei-Ying Ma, Quannan Li. Geolife GPS trajectory dataset - User Guide. In Microsoft Research Technical Report (MSR-TR-2011-86), 2011.",
+  "feature_version": "v2.0",
+  "feature_count": 18,
+  "training_points": 1005,
+  "optimal_k": 3,
+  "kmeans_silhouette_score": 0.8973,
+  "iso_forest_n_estimators": 200,
+  "calibrated_threshold": 0.5121,
+  "trained_at": "2026-11-20T17:40:32.380006+00:00"
+}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smartassist-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health/ready
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SCHEDULER_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://localhost,capacitor://localhost
+      - key: ENABLE_DEMO_TOOLS
+        value: "false"

@@ -1,0 +1,166 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ShieldCheck, ArrowRight, User, Shield, Eye, EyeOff } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { apiFetch } from '../lib/api';
+import { storeAuthToken } from '../lib/authToken';
+import ServerStatusBadge from '../components/ServerStatusBadge';
+
+export default function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      const data = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+
+      if (data && data.access_token) {
+        storeAuthToken(data.access_token);
+        navigate('/dashboard');
+      } else {
+        setError('Login succeeded but no access token was returned.');
+      }
+    } catch (err) {
+      if (err.isNetworkError) {
+        setError(err.message);
+      } else if (err.status === 401) {
+        setError('Wrong email or password.');
+      } else if (err.status === 422) {
+        setError(err.message || 'Validation error in submitted fields.');
+      } else if (err.status >= 500) {
+        setError('Server error, please try again.');
+      } else {
+        setError(err.message || 'Login failed. Please check your details.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex font-sans overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <motion.div 
+          animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-teal-100/40 blur-[120px]"
+        />
+        <motion.div 
+          animate={{ rotate: -360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[40%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-sky-100/40 blur-[100px]"
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col z-10 relative">
+        <div className="p-6 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2 text-teal-600 w-max">
+            <ShieldCheck className="h-8 w-8" />
+            <span className="font-extrabold text-xl text-slate-900">Smart<span className="text-teal-600">Assist</span></span>
+          </Link>
+          <ServerStatusBadge />
+        </div>
+        
+        <div className="flex-grow flex items-center justify-center p-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring' }}
+            className="w-full max-w-md bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] border border-slate-100 p-10"
+          >
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-teal-600 shadow-sm border border-teal-100">
+                <User size={32} />
+              </div>
+              <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Welcome Back</h1>
+              <p className="text-slate-500 font-medium">Log in to your caregiver dashboard</p>
+            </div>
+            
+            {error && (
+              <motion.div 
+                role="alert"
+                aria-live="polite"
+                initial={{ opacity: 0, height: 0 }} 
+                animate={{ opacity: 1, height: 'auto' }} 
+                className="bg-rose-50 text-rose-600 p-4 rounded-xl mb-6 text-sm font-semibold border border-rose-100"
+              >
+                {error}
+              </motion.div>
+            )}
+            
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+                <input 
+                  type="email" required
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
+                  placeholder="name@example.com"
+                  value={email} onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
+                <div className="relative">
+                  <input 
+                    type={showPassword ? 'text' : 'password'} required
+                    autoComplete="current-password"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className="w-full px-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-4 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all font-medium text-slate-900"
+                    placeholder="••••••••"
+                    value={password} onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+              <motion.button 
+                whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                type="submit" disabled={loading}
+                className="w-full bg-teal-600 text-white font-bold py-3.5 rounded-xl hover:bg-teal-700 shadow-lg shadow-teal-500/30 transition-all disabled:opacity-70 mt-2 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {loading ? 'Authenticating...' : 'Log In to Dashboard'}
+                {!loading && <ArrowRight size={18} />}
+              </motion.button>
+            </form>
+            
+            <div className="mt-8 text-center text-sm font-medium text-slate-500">
+              Don't have an account? <Link to="/register" className="text-teal-600 font-bold hover:text-teal-700 underline decoration-2 decoration-teal-600/30 underline-offset-4">Create Account</Link>
+            </div>
+            <div className="mt-3 text-center text-sm font-medium text-slate-400">
+              Are you a patient? <Link to="/patient/login" className="text-teal-600 font-semibold hover:underline">Patient Portal</Link>
+            </div>
+            <div className="mt-4 text-center">
+              <Link
+                to="/admin/login"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-teal-700 transition-colors py-1 px-2.5 rounded-lg hover:bg-slate-100 min-h-[44px]"
+              >
+                <Shield size={14} className="text-teal-600" />
+                <span>Admin</span>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}

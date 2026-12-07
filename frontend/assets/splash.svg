@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2732 2732" width="2732" height="2732">
+  <defs>
+    <linearGradient id="splash-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="2732" height="2732" fill="url(#splash-bg)"/>
+  <!-- Centered Emblem -->
+  <g transform="translate(1366, 1200) scale(1.6) translate(-512, -512)">
+    <!-- Location Pin -->
+    <path d="M512 210 C386 210 284 312 284 438 C284 590 512 814 512 814 C512 814 740 590 740 438 C740 312 638 210 512 210 Z" fill="#ffffff"/>
+    <!-- Heart symbol -->
+    <path d="M512 350 C490 320 445 310 418 337 C390 365 390 410 418 438 L512 532 L606 438 C634 410 634 365 606 337 C579 310 534 320 512 350 Z" fill="#0d9488"/>
+  </g>
+  <!-- Text Brand -->
+  <text x="1366" y="1950" font-family="system-ui, -apple-system, sans-serif" font-size="108" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">SmartAssist</text>
+  <text x="1366" y="2040" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="500" fill="#99f6e4" text-anchor="middle">Safety &amp; Assistance for Memory Care</text>
+</svg>
